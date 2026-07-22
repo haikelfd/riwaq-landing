@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Riwaq réunit deux marchés de la restauration en Tunisie : le matériel CHR (neuf et d'occasion) et les commerces à céder, louer ou franchiser. En direct, sans intermédiaire.">
+<meta name="theme-color" content="#F4EEE1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12181A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🏛️</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riwaq">
+<meta property="og:locale" content="fr_TN">
+<meta property="og:title" content="Riwaq — La marketplace de la restauration en Tunisie">
+<meta property="og:description" content="Deux marchés sous une même arcade : le matériel CHR, et les commerces à céder, louer ou franchiser.">
+<meta property="og:image" content="logo-equipment.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Riwaq — La marketplace de la restauration en Tunisie">
+<meta name="twitter:description" content="Deux marchés sous une même arcade : le matériel CHR, et les commerces à céder, louer ou franchiser.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Riwaq","description":"Marketplace de la restauration en Tunisie — matériel CHR et commerces à céder, louer ou franchiser.","sameAs":["https://riwaq-five.vercel.app","https://riwaq-business.vercel.app"]}
+</script>
+<title>Riwaq — La marketplace de la restauration en Tunisie</title>
+<style>
+  :root {
+    --ground: #F4EEE1;
+    --ground-2: #EFE7D6;
+    --panel: #FBF7EF;
+    --ink: #2A2016;
+    --ink-soft: #6E6049;
+    --line: #DDD0B8;
+    --amber: #B45309;
+    --amber-bright: #D97706;
+    --teal: #0D7E72;
+    --teal-bright: #0D9488;
+    --brass: #9C7F4F;
+    --glow: rgba(212,151,54,0.16);
+
+    --serif: "Playfair Display", "Hoefler Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --arabic: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Geeza Pro", "Times New Roman", serif;
+
+    --maxw: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #12181A; --ground-2: #171F21; --panel: #1B2427; --ink: #F0E7D8;
+      --ink-soft: #9DAAA5; --line: #2A3639; --amber: #E0912F; --amber-bright: #F2AB4C;
+      --teal: #2DD4BF; --teal-bright: #5EEAD4; --brass: #C6A96E; --glow: rgba(45,212,191,0.14);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #F4EEE1; --ground-2: #EFE7D6; --panel: #FBF7EF; --ink: #2A2016;
+    --ink-soft: #6E6049; --line: #DDD0B8; --amber: #B45309; --amber-bright: #D97706;
+    --teal: #0D7E72; --teal-bright: #0D9488; --brass: #9C7F4F; --glow: rgba(212,151,54,0.16);
+  }
+  :root[data-theme="dark"] {
+    --ground: #12181A; --ground-2: #171F21; --panel: #1B2427; --ink: #F0E7D8;
+    --ink-soft: #9DAAA5; --line: #2A3639; --amber: #E0912F; --amber-bright: #F2AB4C;
+    --teal: #2DD4BF; --teal-bright: #5EEAD4; --brass: #C6A96E; --glow: rgba(45,212,191,0.14);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+  }
+  ::selection { background: var(--amber); color: #FFF7EC; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  a { color: inherit; }
+
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--brass); display: inline-flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--brass); opacity: 0.7; }
+
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px;
+    font-family: var(--sans); font-size: 15px; font-weight: 600; text-decoration: none; border: 1px solid transparent;
+    cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+  .btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  .btn .arw { transition: transform .25s ease; }
+  .btn:hover .arw { transform: translateX(4px); }
+  .btn-amber { background: var(--amber); color: #FFF7EC; box-shadow: 0 8px 22px -12px var(--amber); }
+  .btn-teal { background: var(--teal); color: #F0FFFC; box-shadow: 0 8px 22px -12px var(--teal); }
+  .btn-amber:hover, .btn-teal:hover { transform: translateY(-2px); }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--brass); transform: translateY(-2px); }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--ground) 82%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s ease; }
+  .nav.scrolled { border-color: var(--line); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand .mk { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
+  .brand .ar { font-family: var(--arabic); font-size: 22px; color: var(--brass); }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a { text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--ink-soft); transition: color .2s ease; }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 720px) { .nav-links .hide-sm { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; padding: 72px 0 94px; text-align: center; overflow: hidden; }
+  .colonnade { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .colonnade svg { width: min(760px, 112vw); height: auto; overflow: visible; }
+  .arch-stroke { fill: none; stroke: var(--brass); vector-effect: non-scaling-stroke; }
+  .lightpool { position: absolute; left: 50%; top: 32%; width: 520px; height: 520px; transform: translate(-50%,-50%);
+    background: radial-gradient(circle, var(--glow) 0%, transparent 62%); filter: blur(6px); pointer-events: none; }
+  .hero-in { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+  /* Spotlight scrim: keeps the arches visible at the edges but clears a legible pool of ground behind the text. */
+  .hero-in::before { content: ""; position: absolute; inset: -22px -5vw -6px; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 74% 84% at 50% 47%, var(--ground) 46%, color-mix(in srgb, var(--ground) 64%, transparent) 63%, transparent 78%); }
+  .hero .ar-big { font-family: var(--arabic); font-size: clamp(46px, 9vw, 92px); line-height: 1; color: var(--amber-bright); margin: 16px 0 2px; }
+  .hero h1 { font-size: clamp(33px, 6vw, 64px); margin: 10px 0 0; max-width: 16ch; }
+  .hero .lede { margin: 20px 0 0; max-width: 54ch; font-size: clamp(16px, 2vw, 18.5px); color: var(--ink-soft); }
+  .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+  .hero .foot-note { margin-top: 20px; font-size: 13px; color: var(--ink-soft); letter-spacing: .02em; }
+
+  section { position: relative; }
+  .band { padding: 90px 0; }
+  .divider { display: block; margin: 0 auto; width: 76px; height: 32px; }
+  .divider path { fill: none; stroke: var(--line); stroke-width: 1.4; }
+
+  /* Manifesto */
+  .manifesto { text-align: center; }
+  .manifesto .def { font-family: var(--arabic); font-size: 30px; color: var(--brass); }
+  .manifesto h2 { font-size: clamp(25px, 3.8vw, 39px); max-width: 21ch; margin: 12px auto 0; }
+  .manifesto p { max-width: 60ch; margin: 20px auto 0; color: var(--ink-soft); font-size: 17px; }
+  .manifesto .divider { margin-top: 40px; }
+
+  /* Portals */
+  .portals { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px; }
+  @media (max-width: 800px) { .portals { grid-template-columns: 1fr; } }
+  .portal { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 24px;
+    overflow: hidden; display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .portal:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--pc) 45%, var(--line));
+    box-shadow: 0 28px 54px -32px color-mix(in srgb, var(--pc) 72%, transparent); }
+  .plaque { background: #FFFFFF; display: grid; place-items: center; padding: 30px 24px 26px;
+    border-bottom: 1px solid color-mix(in srgb, var(--pc) 32%, #E4DBC8); }
+  .plaque img { height: 172px; width: auto; max-width: 80%; object-fit: contain; display: block; }
+  .pbody { padding: 26px 30px 32px; display: flex; flex-direction: column; flex: 1; }
+  .pbody .kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pc); }
+  .pbody h3 { font-size: 24px; margin-top: 9px; }
+  .pbody .say { margin-top: 12px; color: var(--ink-soft); font-size: 15.5px; }
+  .pbody ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 11px; }
+  .pbody li { display: flex; gap: 11px; font-size: 14.8px; align-items: flex-start; }
+  .pbody li .dot { flex: none; margin-top: 7px; width: 7px; height: 7px; border-radius: 999px; background: var(--pc); }
+  .pbody .go { margin-top: auto; padding-top: 26px; }
+  .p-amber { --pc: var(--amber); }
+  .p-teal { --pc: var(--teal); }
+  .portal .sweep { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+    background: linear-gradient(115deg, transparent 42%, color-mix(in srgb, var(--pc) 13%, transparent) 50%, transparent 58%);
+    transform: translateX(-30%); }
+  .portal:hover .sweep { animation: sweep .9s ease; }
+  @keyframes sweep { from { opacity: .8; transform: translateX(-45%); } to { opacity: 0; transform: translateX(45%); } }
+
+  /* Why */
+  .why { background: var(--ground-2); }
+  .why .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 44px; }
+  @media (max-width: 860px) { .why .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .why .grid { grid-template-columns: 1fr; } }
+  .why .cell h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin-top: 14px; }
+  .why .cell p { margin-top: 7px; font-size: 14.5px; color: var(--ink-soft); }
+  .ic { width: 30px; height: 30px; stroke: var(--brass); fill: none; stroke-width: 1.5; }
+
+  /* Steps */
+  .steps .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 48px; }
+  @media (max-width: 760px) { .steps .grid { grid-template-columns: 1fr; gap: 22px; } }
+  .step { padding-top: 20px; border-top: 1px solid var(--line); }
+  .step .n { font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--brass); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .step h3 { font-size: 21px; margin-top: 12px; }
+  .step p { margin-top: 8px; color: var(--ink-soft); font-size: 15px; }
+
+  /* Facts */
+  .facts { background: #201A13; color: #EFE7D7; }
+  .facts .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+  @media (max-width: 640px) { .facts .row { grid-template-columns: 1fr 1fr; gap: 30px; } }
+  .facts .big { font-family: var(--serif); font-size: clamp(30px, 5vw, 46px); color: #F0A544; font-variant-numeric: tabular-nums; line-height: 1; }
+  .facts .lab { margin-top: 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: rgba(239,231,215,0.6); }
+  .facts .big.t { color: #2DD4BF; }
+
+  /* Closer */
+  .closer { text-align: center; }
+  .closer h2 { font-size: clamp(28px, 4.4vw, 46px); max-width: 18ch; margin: 0 auto; }
+  .closer p { max-width: 50ch; margin: 18px auto 0; color: var(--ink-soft); font-size: 17px; }
+  .closer .hero-cta { margin-top: 32px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 50px 0 40px; }
+  .foot-arches { display: flex; justify-content: center; margin-bottom: 32px; opacity: .5; }
+  .foot-arches svg { width: 100%; max-width: 620px; height: 40px; }
+  .foot-arches path { fill: none; stroke: var(--brass); stroke-width: 1.2; }
+  .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .foot-links a { text-decoration: none; color: var(--ink-soft); font-size: 14.5px; transition: color .2s; }
+  .foot-links a:hover { color: var(--ink); }
+  .foot-meta { font-size: 13px; color: var(--ink-soft); }
+
+  /* Medina motifs */
+  .orn { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--brass); }
+  .orn .rule { height: 1px; width: 58px; background: var(--brass); opacity: .38; }
+  .orn svg { width: 30px; height: 30px; }
+  .orn rect, .orn circle { fill: none; stroke: currentColor; stroke-width: 1.3; }
+  .manifesto .orn { margin-top: 40px; }
+  .why .niche { width: 60px; height: 68px; display: grid; place-items: center;
+    border: 1px solid color-mix(in srgb, var(--brass) 48%, var(--line));
+    border-radius: 50% 50% 12px 12px / 64% 64% 12px 12px;
+    background: color-mix(in srgb, var(--brass) 9%, transparent);
+    box-shadow: inset 0 8px 16px -12px color-mix(in srgb, var(--brass) 65%, transparent); }
+  .why .niche .ic { width: 26px; height: 26px; }
+  .facts { position: relative; overflow: hidden; }
+  .facts .zellige { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .facts .wrap { position: relative; z-index: 1; }
+  .closer { position: relative; overflow: hidden; }
+  .closer .doorway { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .closer .doorway svg { width: min(600px, 100vw); height: auto; overflow: visible; }
+  .closer .doorway path { fill: none; stroke: var(--brass); stroke-width: 1.4; opacity: .4; vector-effect: non-scaling-stroke; }
+  .closer .wrap { position: relative; z-index: 1; }
+  .closer .wrap::before { content: ""; position: absolute; inset: -20px -5vw; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 76% 88% at 50% 50%, var(--ground) 46%, color-mix(in srgb, var(--ground) 62%, transparent) 64%, transparent 80%); }
+
+  /* Manifesto side walls — arched niches that flank (not overlap) the text */
+  .manifesto .wrap { position: relative; }
+  .mwall { position: absolute; top: 50%; transform: translateY(-50%); width: 140px; height: 420px;
+    display: none; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
+  @media (min-width: 1040px) { .mwall { display: block; } }
+  .mwall.in { opacity: 1; }
+  .mwall.left { left: 6px; }
+  .mwall.right { right: 6px; }
+  .mwall .panel { position: absolute; inset: 0; border-radius: 68px 68px 14px 14px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--teal) 9%, transparent), transparent 72%); }
+  .mwall svg { position: relative; width: 100%; height: 100%; overflow: visible; display: block; }
+  .mwall.right svg { transform: scaleX(-1); }
+  .mwall path { fill: none; stroke: var(--brass); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+  .mwall g rect { fill: none; stroke: var(--brass); stroke-width: 1.2; }
+  .mwall .aw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+  .mwall.in .aw { animation: draw 2.1s ease forwards; }
+
+  /* Reveal / motion */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .arch-anim { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+  .play .arch-anim { animation: draw 2.1s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .rise { opacity: 0; transform: translateY(16px); }
+  .play .rise { animation: rise .9s ease forwards; }
+  .play .rise.d1 { animation-delay: .3s; } .play .rise.d2 { animation-delay: .5s; }
+  .play .rise.d3 { animation-delay: .7s; } .play .rise.d4 { animation-delay: .9s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .lightpool { opacity: 0; }
+  .play .lightpool { animation: bloom 2.4s ease forwards; }
+  @keyframes bloom { to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .rise, .arch-anim, .lightpool { opacity: 1 !important; transform: none !important; animation: none !important; stroke-dashoffset: 0 !important; }
+    .mwall { opacity: 1 !important; }
+    .aw { stroke-dashoffset: 0 !important; animation: none !important; }
+    .portal:hover .sweep { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Riwaq, accueil">
+      <span class="mk">Riwaq</span>
+      <span class="ar" aria-hidden="true">رواق</span>
+    </a>
+    <div class="nav-links">
+      <a class="hide-sm" href="#worlds">Les deux marchés</a>
+      <a class="hide-sm" href="#how">Comment ça marche</a>
+      <a href="#worlds">Entrer&nbsp;→</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="colonnade" aria-hidden="true">
+    <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMax meet">
+      <path class="arch-stroke arch-anim" style="--len:1400" d="M120 460 L120 210 Q120 70 400 44 Q680 70 680 210 L680 460" opacity="0.9"/>
+      <path class="arch-stroke arch-anim" style="--len:1200" d="M186 460 L186 224 Q186 108 400 86 Q614 108 614 224 L614 460" opacity="0.5"/>
+      <path class="arch-stroke arch-anim" style="--len:1000" d="M248 460 L248 238 Q248 142 400 124 Q552 142 552 238 L552 460" opacity="0.3"/>
+      <path class="arch-stroke arch-anim" style="--len:820" d="M306 460 L306 250 Q306 176 400 160 Q494 176 494 250 L494 460" opacity="0.16"/>
+    </svg>
+  </div>
+  <div class="lightpool" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow rise d1">Marketplace de la restauration · Tunisie</p>
+    <div class="ar-big rise d1" aria-hidden="true">رواق</div>
+    <h1 class="rise d2">Tout le métier de la restauration, sous une même arcade.</h1>
+    <p class="lede rise d3">Riwaq réunit deux marchés qui vont ensemble : le <strong>matériel CHR</strong>, neuf et d'occasion, et les <strong>commerces</strong> à céder, louer ou franchiser. En direct, sans intermédiaire.</p>
+    <div class="hero-cta rise d4">
+      <a class="btn btn-amber" href="https://riwaq-five.vercel.app">Explorer les équipements <span class="arw" aria-hidden="true">→</span></a>
+      <a class="btn btn-teal" href="https://riwaq-business.vercel.app">Explorer les commerces <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+    <p class="foot-note rise d4">Gratuit à la publication · Contact direct vendeur · 24 gouvernorats</p>
+  </div>
+</header>
+
+<section class="band manifesto">
+  <div class="wrap">
+    <div class="mwall left" aria-hidden="true">
+      <span class="panel"></span>
+      <svg viewBox="0 0 150 420" preserveAspectRatio="xMidYMid meet">
+        <path class="aw" style="--len:1150" d="M28 410 L28 150 Q28 46 75 30 Q122 46 122 150 L122 410"/>
+        <path class="aw" style="--len:1000" d="M46 410 L46 166 Q46 84 75 70 Q104 84 104 166 L104 410" opacity="0.5"/>
+        <path class="aw" style="--len:120" d="M20 410 L130 410" opacity="0.65"/>
+        <g opacity="0.85"><rect x="65" y="94" width="20" height="20"/><rect x="65" y="94" width="20" height="20" transform="rotate(45 75 104)"/></g>
+      </svg>
+    </div>
+    <div class="mwall right" aria-hidden="true">
+      <span class="panel"></span>
+      <svg viewBox="0 0 150 420" preserveAspectRatio="xMidYMid meet">
+        <path class="aw" style="--len:1150" d="M28 410 L28 150 Q28 46 75 30 Q122 46 122 150 L122 410"/>
+        <path class="aw" style="--len:1000" d="M46 410 L46 166 Q46 84 75 70 Q104 84 104 166 L104 410" opacity="0.5"/>
+        <path class="aw" style="--len:120" d="M20 410 L130 410" opacity="0.65"/>
+        <g opacity="0.85"><rect x="65" y="94" width="20" height="20"/><rect x="65" y="94" width="20" height="20" transform="rotate(45 75 104)"/></g>
+      </svg>
+    </div>
+    <div class="def reveal" aria-hidden="true">رِواق</div>
+    <h2 class="reveal">L'arcade du souk où se rencontre tout un métier.</h2>
+    <p class="reveal">Un <em>riwaq</em>, c'est la galerie voûtée de la médina — la file d'arches bordée d'échoppes où marchands et artisans se retrouvent. Nous en avons fait une place de marché en ligne pour un seul métier, la restauration tunisienne, et deux besoins inséparables&nbsp;: s'équiper, et reprendre ou céder un fonds.</p>
+    <div class="orn reveal" aria-hidden="true">
+      <span class="rule"></span>
+      <svg viewBox="0 0 32 32"><rect x="8" y="8" width="16" height="16"/><rect x="8" y="8" width="16" height="16" transform="rotate(45 16 16)"/><circle cx="16" cy="16" r="2.1"/></svg>
+      <span class="rule"></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="worlds">
+  <div class="wrap">
+    <p class="eyebrow reveal">Deux portes sous l'arcade</p>
+    <div class="portals">
+
+      <article class="portal p-amber reveal">
+        <span class="sweep" aria-hidden="true"></span>
+        <div class="plaque"><img src="logo-equipment.png" alt="Riwaq Équipements" width="172" height="172"></div>
+        <div class="pbody">
+          <p class="kicker">Riwaq Équipements</p>
+          <h3>Le matériel qui fait tourner une cuisine.</h3>
+          <p class="say">Machines à café, fours et pétrins, chambres froides, vitrines, plonge, mobilier de salle — neuf et occasion, publiés par les professionnels eux-mêmes.</p>
+          <ul>
+            <li><span class="dot"></span> Annonces avec photos et fiche technique détaillée</li>
+            <li><span class="dot"></span> Contact direct — téléphone ou WhatsApp, sans commission</li>
+            <li><span class="dot"></span> Filtres par catégorie, état, ville et budget</li>
+          </ul>
+          <div class="go"><a class="btn btn-amber" href="https://riwaq-five.vercel.app">Voir les équipements <span class="arw" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+
+      <article class="portal p-teal reveal">
+        <span class="sweep" aria-hidden="true"></span>
+        <div class="plaque"><img src="logo-business.png" alt="Riwaq Business" width="172" height="172"></div>
+        <div class="pbody">
+          <p class="kicker">Riwaq Business</p>
+          <h3>Reprendre, céder, louer ou franchiser.</h3>
+          <p class="say">Fonds de commerce, gérance libre, franchises et cessions d'entreprise — restaurants, cafés, boulangeries, pizzerias — avec les chiffres à l'appui.</p>
+          <ul>
+            <li><span class="dot"></span> Carte interactive des opportunités, gouvernorat par gouvernorat</li>
+            <li><span class="dot"></span> Chiffre d'affaires, couverts, loyer — annoncés d'entrée</li>
+            <li><span class="dot"></span> Emplacement flouté jusqu'au premier contact</li>
+          </ul>
+          <div class="go"><a class="btn btn-teal" href="https://riwaq-business.vercel.app">Voir les commerces <span class="arw" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap">
+    <p class="eyebrow reveal">Pourquoi Riwaq</p>
+    <div class="grid">
+      <div class="cell reveal">
+        <div class="niche"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div><h3>En direct, sans intermédiaire</h3>
+        <p>Vous parlez au vendeur ou au cédant. Aucune commission, aucun agent entre vous.</p>
+      </div>
+      <div class="cell reveal">
+        <div class="niche"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+        <h3>Pensé pour la Tunisie</h3>
+        <p>Villes, quartiers, gouvernorats — et la carte, pour chercher un commerce là où il est vraiment.</p>
+      </div>
+      <div class="cell reveal">
+        <div class="niche"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 3 4-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Les chiffres d'abord</h3>
+        <p>Côté commerces, le CA, les couverts et le loyer sont affichés — pour décider vite et bien.</p>
+      </div>
+      <div class="cell reveal">
+        <div class="niche"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z" stroke-linejoin="round"/><path d="M9.3 12l1.9 1.9L15 10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Transparent par défaut</h3>
+        <p>Annonces vérifiables, signalement en un geste, et conseils de vigilance sur chaque commerce.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band steps" id="how">
+  <div class="wrap">
+    <p class="eyebrow reveal">Comment ça marche</p>
+    <div class="grid">
+      <div class="step reveal"><div class="n">Étape 01</div><h3>Choisissez votre marché</h3><p>Le matériel pour équiper, ou un commerce à reprendre, louer ou franchiser.</p></div>
+      <div class="step reveal"><div class="n">Étape 02</div><h3>Parcourez et filtrez</h3><p>Par ville, type et budget — sur liste, ou sur la carte pour les commerces.</p></div>
+      <div class="step reveal"><div class="n">Étape 03</div><h3>Contactez en direct</h3><p>Téléphone ou WhatsApp, directement avec la personne concernée.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band facts">
+    <svg class="zellige" aria-hidden="true">
+      <defs>
+        <pattern id="khatam" width="46" height="46" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#C6A96E" stroke-opacity="0.13" stroke-width="1">
+            <rect x="12" y="12" width="22" height="22"/>
+            <rect x="12" y="12" width="22" height="22" transform="rotate(45 23 23)"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#khatam)"/>
+    </svg>
+    <div class="wrap">
+    <div class="row">
+      <div class="reveal"><div class="big">2</div><div class="lab">Marchés, un métier</div></div>
+      <div class="reveal"><div class="big t">24</div><div class="lab">Gouvernorats</div></div>
+      <div class="reveal"><div class="big">0<span style="font-size:.5em"> DT</span></div><div class="lab">De commission</div></div>
+      <div class="reveal"><div class="big t">100%</div><div class="lab">En direct</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band closer">
+    <div class="doorway" aria-hidden="true">
+      <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMax meet">
+        <path d="M80 320 L80 150 Q80 40 300 24 Q520 40 520 150 L520 320"/>
+        <path d="M118 320 L118 162 Q118 70 300 56 Q482 70 482 162 L482 320" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="wrap">
+    <h2 class="reveal">Entrez sous l'arcade.</h2>
+    <p class="reveal">Que vous équipiez une cuisine ou repreniez un commerce, tout commence ici — au même endroit.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-amber" href="https://riwaq-five.vercel.app">Riwaq Équipements <span class="arw" aria-hidden="true">→</span></a>
+      <a class="btn btn-teal" href="https://riwaq-business.vercel.app">Riwaq Business <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-arches" aria-hidden="true">
+      <svg viewBox="0 0 620 40" preserveAspectRatio="none">
+        <path d="M10 40 L10 22 Q10 8 60 6 Q110 8 110 22 L110 40"/>
+        <path d="M120 40 L120 22 Q120 8 170 6 Q220 8 220 22 L220 40"/>
+        <path d="M230 40 L230 22 Q230 8 280 6 Q330 8 330 22 L330 40"/>
+        <path d="M340 40 L340 22 Q340 8 390 6 Q440 8 440 22 L440 40"/>
+        <path d="M450 40 L450 22 Q450 8 500 6 Q550 8 550 22 L550 40"/>
+      </svg>
+    </div>
+    <div class="foot-grid">
+      <a class="brand" href="#top"><span class="mk">Riwaq</span><span class="ar" aria-hidden="true">رواق</span></a>
+      <nav class="foot-links" aria-label="Pied de page">
+        <a href="https://riwaq-five.vercel.app">Équipements</a>
+        <a href="https://riwaq-business.vercel.app">Business</a>
+        <a href="#how">Comment ça marche</a>
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+      </nav>
+      <div class="foot-meta">Français · العربية · English &nbsp;·&nbsp; Tunisie</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) { requestAnimationFrame(function () { document.body.classList.add("play"); }); }
+    else { document.body.classList.add("play"); }
+
+    var nav = document.getElementById("nav");
+    var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 12); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    var items = document.querySelectorAll(".reveal, .mwall");
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    }
+  })();
+</script>
+
+</body>
+</html>
